@@ -119,14 +119,14 @@ export const HomeView: React.FC = () => {
     </div>
   );
 
-  const wrap = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
+  const wrap = 'max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12';
 
   return (
     <div className="space-y-14 lg:space-y-20 pb-16">
       {/* 1. HERO + 2. INTRODUCTION + 3. SEARCH */}
       <section className="bg-[#0B1F3A] text-white">
         <div className={`${wrap} py-14 sm:py-20`}>
-          <div className="max-w-5xl space-y-6">
+          <div className="max-w-[1400px] space-y-6">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-300">
               Graphics Expert · Graphic design resources &amp; services
             </p>
@@ -138,7 +138,7 @@ export const HomeView: React.FC = () => {
               free browser tools, or order a custom design made for your business.
             </p>
 
-            <form onSubmit={handleSearch} role="search" className="flex flex-col sm:flex-row gap-3 max-w-4xl pt-2">
+            <form onSubmit={handleSearch} role="search" className="flex flex-col sm:flex-row gap-3 max-w-[1200px] pt-2">
               <label htmlFor="home-search" className="sr-only">
                 Search designs
               </label>
