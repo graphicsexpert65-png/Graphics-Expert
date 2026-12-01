@@ -11,25 +11,13 @@ export const Footer: React.FC = () => {
 
   return (
     <footer className="bg-[#0B1F3A] text-slate-300 text-sm border-t border-[#17365D]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-8">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 lg:gap-12 mb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-5">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-6 lg:gap-8 mb-7">
           <div className="col-span-2">
             <AppLink view="home" className="flex items-center gap-2.5 mb-3 w-fit" aria-label="Graphics Expert home">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" className="w-8 h-8 rounded-lg shrink-0" aria-hidden="true">
-                <rect width="64" height="64" rx="14" fill="#17365D" />
-                <path
-                  d="M42 22H26a6 6 0 0 0-6 6v8a6 6 0 0 0 6 6h12a6 6 0 0 0 6-6v-4H32"
-                  stroke="#FFFFFF"
-                  strokeWidth="5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  fill="none"
-                />
-                <circle cx="46" cy="18" r="4.5" fill="#FFFFFF" />
-              </svg>
               <span className="font-display font-extrabold text-lg text-white tracking-tight">GRAPHICS EXPERT</span>
             </AppLink>
-            <p className="text-slate-300 text-sm leading-relaxed max-w-sm mb-4">
+            <p className="text-slate-300 text-sm leading-relaxed max-w-sm mb-3">
               Original CorelDRAW, Adobe Illustrator and Photoshop design files, free browser design tools, and custom
               graphic design for logos, banners, cards and print.
             </p>
