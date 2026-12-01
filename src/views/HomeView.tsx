@@ -126,7 +126,7 @@ export const HomeView: React.FC = () => {
       {/* 1. HERO + 2. INTRODUCTION + 3. SEARCH */}
       <section className="bg-[#0B1F3A] text-white">
         <div className={`${wrap} py-14 sm:py-20`}>
-          <div className="max-w-3xl space-y-6">
+          <div className="max-w-5xl space-y-6">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-300">
               Graphics Expert · Graphic design resources &amp; services
             </p>
@@ -138,10 +138,16 @@ export const HomeView: React.FC = () => {
               free browser tools, or order a custom design made for your business.
             </p>
 
-            <form onSubmit={handleSearch} role="search" className="flex flex-col sm:flex-row gap-3 max-w-2xl pt-2">
+            <form onSubmit={handleSearch} role="search" className="flex flex-col sm:flex-row gap-3 max-w-4xl pt-2">
               <label htmlFor="home-search" className="sr-only">
                 Search designs
               </label>
+                            <button
+                type="submit"
+                className="px-6 py-3.5 rounded-xl bg-white text-[#0B1F3A] font-bold hover:bg-slate-100 transition-colors"
+              >
+                Search
+              </button>
               <div className="relative flex-1">
                 <Search className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
                 <input
@@ -153,12 +159,7 @@ export const HomeView: React.FC = () => {
                   className="w-full pl-12 pr-4 py-3.5 rounded-xl bg-white text-slate-900 placeholder:text-slate-500 text-base focus:outline-none focus:ring-4 focus:ring-sky-300/40"
                 />
               </div>
-              <button
-                type="submit"
-                className="px-6 py-3.5 rounded-xl bg-white text-[#0B1F3A] font-bold hover:bg-slate-100 transition-colors"
-              >
-                Search
-              </button>
+
             </form>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
