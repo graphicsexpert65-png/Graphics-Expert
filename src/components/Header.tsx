@@ -37,18 +37,6 @@ export const Header: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-4">
           <AppLink view="home" className="group flex items-center gap-2.5 whitespace-nowrap shrink-0" aria-label="Graphics Expert home">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" className="w-8 h-8 rounded-lg shrink-0" aria-hidden="true">
-              <rect width="64" height="64" rx="14" fill="#0B1F3A" />
-              <path
-                d="M42 22H26a6 6 0 0 0-6 6v8a6 6 0 0 0 6 6h12a6 6 0 0 0 6-6v-4H32"
-                stroke="#FFFFFF"
-                strokeWidth="5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                fill="none"
-              />
-              <circle cx="46" cy="18" r="4.5" fill="#FFFFFF" />
-            </svg>
             <span className="font-display font-bold text-lg sm:text-xl tracking-[0.015em] text-[#0B1F3A] group-hover:text-[#17365D] transition-colors">
               GRAPHICS EXPERT
             </span>
