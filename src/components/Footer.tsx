@@ -11,7 +11,7 @@ export const Footer: React.FC = () => {
 
   return (
     <footer className="bg-[#0B1F3A] text-slate-300 text-sm border-t border-[#17365D]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-5">
+      <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12 pt-8 pb-5">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-6 lg:gap-8 mb-7">
           <div className="col-span-2">
             <AppLink view="home" className="flex items-center gap-2.5 mb-3 w-fit" aria-label="Graphics Expert home">
