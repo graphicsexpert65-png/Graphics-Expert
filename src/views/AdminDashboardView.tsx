@@ -151,12 +151,12 @@ function softwarePresetsForFormat(fmt: string): string[] {
 }
 
 function titleFromFilename(filename: string): string {
-  const withoutExtension = filename.replace(/\\.[^.]+$/, '');
+  const withoutExtension = filename.replace(/\.[^.]+$/, '');
   return withoutExtension
     .replace(/[_-]+/g, ' ')
-    .replace(/\\s+/g, ' ')
+    .replace(/\s+/g, ' ')
     .trim()
-    .replace(/\\b\\w/g, (letter) => letter.toUpperCase());
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
 
 function formatFileSize(bytes: number): string {
