@@ -114,7 +114,8 @@ function defaultSoftwareForFormat(fmt: string): { software: string; version: str
   }
 }
 
-function categorySlugForFormat(fmt: string): string | null {
+function categorySlugForFile(fmt: string, filename: string): string | null {
+  // Native editable formats have a reliable home category.
   switch (fmt) {
     case 'CDR':
       return 'coreldraw-designs';
@@ -125,11 +126,24 @@ function categorySlugForFormat(fmt: string): string | null {
       return 'photoshop-templates';
     case 'EPS':
       return 'eps-vector-designs';
-    // PDF, raster images and ZIP packages can contain many kinds of artwork.
-    // Keep the current category for these formats instead of guessing.
-    default:
-      return null;
   }
+
+  // PDF / PNG / JPG are content formats, not design categories.
+  // Use clear filename keywords when available; otherwise let the owner choose.
+  const name = filename.toLowerCase().replace(/[_-]+/g, ' ');
+  const rules: Array<[RegExp, string]> = [
+    [/business card|visiting card/, 'business-cards'],
+    [/wedding|nikkah|nikah|walima|invitation/, 'wedding-nikkah-cards'],
+    [/restaurant|cafe|menu/, 'restaurant-menus'],
+    [/panaflex|flex banner|banner|shop board/, 'panaflex-flex-banners'],
+    [/roll.?up|standee/, 'rollup-standee-designs'],
+    [/flyer|poster/, 'flyers-posters'],
+    [/bill book|invoice|cash memo|receipt/, 'bill-books'],
+    [/brochure|catalog/, 'brochures'],
+    [/ramadan|eid|islamic/, 'islamic-designs'],
+    [/instagram|facebook|youtube|social media/, 'social-media-designs'],
+  ];
+  return rules.find(([pattern]) => pattern.test(name))?.[1] || null;
 }
 
 function softwarePresetsForFormat(fmt: string): string[] {
@@ -390,7 +404,7 @@ export const AdminDashboardView: React.FC = () => {
       // If the batch contains multiple native design formats, leave category
       // selection to the owner rather than silently filing the package incorrectly.
       const mappedCategories = Array.from(
-        new Set(accepted.map((item) => categorySlugForFormat(item.format)).filter(Boolean))
+        new Set(accepted.map((item) => categorySlugForFile(item.format, item.file.name)).filter(Boolean))
       ) as string[];
       if (mappedCategories.length === 1) {
         const matchedCategory = categories.find(
@@ -406,7 +420,7 @@ export const AdminDashboardView: React.FC = () => {
       }
 
       if (!editingProductId && !shortDescription.trim()) {
-        const mappedSlug = categorySlugForFormat(firstFile.format);
+        const mappedSlug = categorySlugForFile(firstFile.format, firstFile.file.name);
         const matchedCategory = mappedSlug
           ? categories.find((category) => category.slug === mappedSlug || category.id === mappedSlug)
           : undefined;
@@ -421,7 +435,7 @@ export const AdminDashboardView: React.FC = () => {
       if (suggestedSoftware.length > 0) setSelectedSoftware(suggestedSoftware);
 
       if (!editingProductId && !tagsInput.trim()) {
-        const suggestedCategorySlug = categorySlugForFormat(firstFile.format);
+        const suggestedCategorySlug = categorySlugForFile(firstFile.format, firstFile.file.name);
         const matchedCategory = suggestedCategorySlug
           ? categories.find((category) => category.slug === suggestedCategorySlug || category.id === suggestedCategorySlug)
           : undefined;
