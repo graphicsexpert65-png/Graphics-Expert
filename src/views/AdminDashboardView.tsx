@@ -114,6 +114,51 @@ function defaultSoftwareForFormat(fmt: string): { software: string; version: str
   }
 }
 
+function categorySlugForFormat(fmt: string): string | null {
+  switch (fmt) {
+    case 'CDR':
+      return 'coreldraw-designs';
+    case 'AI':
+      return 'illustrator-designs';
+    case 'PSD':
+    case 'PSB':
+      return 'photoshop-templates';
+    case 'EPS':
+      return 'eps-vector-designs';
+    // PDF, raster images and ZIP packages can contain many kinds of artwork.
+    // Keep the current category for these formats instead of guessing.
+    default:
+      return null;
+  }
+}
+
+function softwarePresetsForFormat(fmt: string): string[] {
+  switch (fmt) {
+    case 'CDR':
+      return ['CorelDRAW X7–2024'];
+    case 'AI':
+      return ['Adobe Illustrator'];
+    case 'PSD':
+    case 'PSB':
+      return ['Adobe Photoshop'];
+    case 'EPS':
+      return ['Adobe Illustrator', 'CorelDRAW X7–2024'];
+    case 'PDF':
+      return ['Adobe Acrobat / PDF'];
+    default:
+      return [];
+  }
+}
+
+function titleFromFilename(filename: string): string {
+  const withoutExtension = filename.replace(/\\.[^.]+$/, '');
+  return withoutExtension
+    .replace(/[_-]+/g, ' ')
+    .replace(/\\s+/g, ' ')
+    .trim()
+    .replace(/\\b\\w/g, (letter) => letter.toUpperCase());
+}
+
 function formatFileSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
@@ -340,6 +385,55 @@ export const AdminDashboardView: React.FC = () => {
     if (accepted.length > 0) {
       setFormError(null);
       setStagedNewFiles((prev) => [...prev, ...accepted]);
+
+      // Route a single-format upload to its matching library category.
+      // If the batch contains multiple native design formats, leave category
+      // selection to the owner rather than silently filing the package incorrectly.
+      const mappedCategories = Array.from(
+        new Set(accepted.map((item) => categorySlugForFormat(item.format)).filter(Boolean))
+      ) as string[];
+      if (mappedCategories.length === 1) {
+        const matchedCategory = categories.find(
+          (category) => category.slug === mappedCategories[0] || category.id === mappedCategories[0]
+        );
+        if (matchedCategory) setCategoryId(matchedCategory.id);
+      }
+
+      const firstFile = accepted[0];
+      if (!editingProductId && !title.trim()) {
+        const suggestedTitle = titleFromFilename(firstFile.file.name);
+        if (suggestedTitle) setTitle(suggestedTitle);
+      }
+
+      if (!editingProductId && !shortDescription.trim()) {
+        const mappedSlug = categorySlugForFormat(firstFile.format);
+        const matchedCategory = mappedSlug
+          ? categories.find((category) => category.slug === mappedSlug || category.id === mappedSlug)
+          : undefined;
+        if (matchedCategory) {
+          setShortDescription(`Editable ${matchedCategory.name.toLowerCase()} supplied in ${firstFile.format} format.`);
+        }
+      }
+
+      const suggestedSoftware = Array.from(
+        new Set(accepted.flatMap((item) => softwarePresetsForFormat(item.format)))
+      );
+      if (suggestedSoftware.length > 0) setSelectedSoftware(suggestedSoftware);
+
+      if (!editingProductId && !tagsInput.trim()) {
+        const suggestedCategorySlug = categorySlugForFormat(firstFile.format);
+        const matchedCategory = suggestedCategorySlug
+          ? categories.find((category) => category.slug === suggestedCategorySlug || category.id === suggestedCategorySlug)
+          : undefined;
+        const words = titleFromFilename(firstFile.file.name)
+          .toLowerCase()
+          .split(' ')
+          .filter((word) => word.length > 2);
+        const suggestedTags = Array.from(
+          new Set([...words, ...(matchedCategory ? [matchedCategory.name.toLowerCase()] : []), firstFile.format.toLowerCase()])
+        );
+        setTagsInput(suggestedTags.join(', '));
+      }
     }
     e.target.value = '';
   };
