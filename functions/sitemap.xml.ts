@@ -5,14 +5,13 @@ const STATIC_PAGES: Array<{ path: string; priority: string }> = [
   { path: '/', priority: '1.0' },
   { path: '/marketplace', priority: '0.9' },
   { path: '/services', priority: '0.8' },
-  { path: '/tools', priority: '0.7' },
   { path: '/about', priority: '0.5' },
   { path: '/contact', priority: '0.5' },
   { path: '/faq', priority: '0.4' },
   { path: '/licenses', priority: '0.4' },
 ];
 
-/** XML sitemap built from the database: only published designs and real categories are listed. */
+/** XML sitemap: index public pages, real categories, and published designs only. Unfinished tools are intentionally excluded. */
 export const onRequestGet = async (ctx: PagesContext): Promise<Response> => {
   const { env, request } = ctx;
   const origin = (env.SITE_URL || new URL(request.url).origin).replace(/\/+$/, '');
