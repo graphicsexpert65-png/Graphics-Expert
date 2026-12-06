@@ -7,7 +7,6 @@ import { ViewState } from '../types';
 const NAV_LINKS: Array<{ label: string; view: ViewState }> = [
   { label: 'Designs', view: 'marketplace' },
   { label: 'Services', view: 'custom-design' },
-  { label: 'Free Tools', view: 'tools' },
   { label: 'About', view: 'about' },
   { label: 'Contact', view: 'contact' },
 ];
@@ -52,9 +51,7 @@ export const Header: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <form onSubmit={handleSearchSubmit} className="hidden md:flex items-center relative" role="search">
-              <label htmlFor="header-search" className="sr-only">
-                Search designs
-              </label>
+              <label htmlFor="header-search" className="sr-only">Search designs</label>
               <input
                 id="header-search"
                 type="search"
@@ -107,9 +104,7 @@ export const Header: React.FC = () => {
         {isSearchOpen && (
           <div className="md:hidden pb-3 pt-1">
             <form onSubmit={handleSearchSubmit} className="relative" role="search">
-              <label htmlFor="header-search-mobile" className="sr-only">
-                Search designs
-              </label>
+              <label htmlFor="header-search-mobile" className="sr-only">Search designs</label>
               <input
                 id="header-search-mobile"
                 type="search"
