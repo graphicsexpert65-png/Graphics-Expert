@@ -68,7 +68,7 @@ export const PAGE_SEO: Record<string, { title: string; description: string }> = 
   home: {
     title: 'Graphics Expert | Editable CorelDRAW, Illustrator & Print Design Files',
     description:
-      'Download original editable CorelDRAW, Adobe Illustrator and Photoshop design files, use free browser design tools, and order custom logo, banner and print design from Graphics Expert.',
+      'Download original editable CorelDRAW, Adobe Illustrator and Photoshop design files, and order custom logo, banner and print design from Graphics Expert.',
   },
   marketplace: {
     title: 'Design Marketplace | Editable CDR, AI & PSD Files | Graphics Expert',
