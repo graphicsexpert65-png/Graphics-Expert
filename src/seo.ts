@@ -66,9 +66,9 @@ export function applySeo(opts: SeoOptions): void {
 
 export const PAGE_SEO: Record<string, { title: string; description: string }> = {
   home: {
-    title: 'Graphics Expert | Editable CorelDRAW, Illustrator & Print Design Files',
+    title: 'Editable CDR, AI & PSD Design Files | Graphics Expert',
     description:
-      'Download original editable CorelDRAW, Adobe Illustrator and Photoshop design files, and order custom logo, banner and print design from Graphics Expert.',
+      'Download original editable CorelDRAW, Illustrator, Photoshop and EPS templates for business cards, wedding invitations, flyers and print. Custom graphic design services.',
   },
   marketplace: {
     title: 'Design Marketplace | Editable CDR, AI & PSD Files | Graphics Expert',
