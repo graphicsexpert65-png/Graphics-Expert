@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
@@ -13,7 +13,6 @@ import { AuthModal } from './components/AuthModal';
 import { HomeView } from './views/HomeView';
 import { MarketplaceView } from './views/MarketplaceView';
 import { ProductDetailView } from './views/ProductDetailView';
-import { FreeToolsView } from './views/FreeToolsView';
 import { CustomDesignView } from './views/CustomDesignView';
 import { AdminDashboardView } from './views/AdminDashboardView';
 import { AboutView } from './views/AboutView';
@@ -22,14 +21,19 @@ import { FaqView } from './views/FaqView';
 import { LicenseView } from './views/LicenseView';
 
 const MainContent: React.FC = () => {
-  const { currentView } = useApp();
+  const { currentView, setCurrentView } = useApp();
+
+  // Keep unfinished tools private, including visits to the old /tools URL.
+  useEffect(() => {
+    if (currentView === 'tools') setCurrentView('home');
+  }, [currentView, setCurrentView]);
 
   return (
     <main className="flex-1">
       {currentView === 'home' && <HomeView />}
       {currentView === 'marketplace' && <MarketplaceView />}
       {currentView === 'product-detail' && <ProductDetailView />}
-      {currentView === 'tools' && <FreeToolsView />}
+      {currentView === 'tools' && <HomeView />}
       {currentView === 'custom-design' && <CustomDesignView />}
       {currentView === 'admin-dashboard' && <AdminDashboardView />}
       {currentView === 'about' && <AboutView />}
