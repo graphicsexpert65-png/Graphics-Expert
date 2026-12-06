@@ -24,7 +24,6 @@ import {
   Package,
   Palette,
   FileCode2,
-  Wrench,
   Mail,
   Inbox,
 } from 'lucide-react';
@@ -49,11 +48,6 @@ const REASONS = [
     title: 'Made for print',
     text: 'Layouts are built around real print sizes, so they are ready for the press shop.',
     icon: <Printer className="w-5 h-5" />,
-  },
-  {
-    title: 'Free browser tools',
-    text: 'Resize, compress and convert images in your browser. Your files are never uploaded.',
-    icon: <Wrench className="w-5 h-5" />,
   },
   {
     title: 'Custom work on request',
@@ -134,8 +128,7 @@ export const HomeView: React.FC = () => {
               Editable design files and custom graphic design
             </h1>
             <p className="text-base sm:text-lg text-slate-200 leading-8 max-w-2xl">
-              Download original CorelDRAW, Illustrator and Photoshop designs for cards, banners, menus and flyers, use
-              free browser tools, or order a custom design made for your business.
+              Download original CorelDRAW, Illustrator and Photoshop designs for cards, banners, menus and flyers, or order a custom design made for your business.
             </p>
 
             <form onSubmit={handleSearch} role="search" className="flex flex-col sm:flex-row gap-3 max-w-[1200px] pt-2">
@@ -175,12 +168,6 @@ export const HomeView: React.FC = () => {
                 className="px-6 py-3 border border-white/40 hover:bg-white/10 text-white rounded-xl text-sm font-semibold transition-colors"
               >
                 Order a custom design
-              </button>
-              <button
-                onClick={() => setCurrentView('tools')}
-                className="px-2 py-3 text-sky-200 hover:text-white text-sm font-semibold underline-offset-4 hover:underline"
-              >
-                Free tools
               </button>
             </div>
           </div>
@@ -266,8 +253,7 @@ export const HomeView: React.FC = () => {
               <>
                 <h3 className="font-bold text-[#0B1F3A] font-display">New designs are on the way</h3>
                 <p className="text-sm text-slate-600 max-w-md mx-auto">
-                  No designs are published yet. In the meantime you can use the free tools or send a brief for a custom
-                  design.
+                  No designs are published yet. You can send a brief for a custom design.
                 </p>
               </>
             )}
