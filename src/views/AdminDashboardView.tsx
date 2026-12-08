@@ -520,7 +520,7 @@ export const AdminDashboardView: React.FC = () => {
     const fd = new FormData();
     fd.append('title', title.trim());
     fd.append('shortDescription', shortDescription.trim());
-    fd.append('description', description.trim());
+    fd.append('description', (editingProductId ? description.trim() : shortDescription.trim()) || shortDescription.trim());
     fd.append('categoryId', catObj.id);
     fd.append('categoryName', catObj.name);
     fd.append('subcategory', subcategory.trim());
@@ -1184,17 +1184,6 @@ export const AdminDashboardView: React.FC = () => {
                     placeholder="Concise one-line summary displayed on marketplace cards"
                     value={shortDescription}
                     onChange={(e) => setShortDescription(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200"
-                  />
-                </div>
-
-                <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Full Description</label>
-                  <textarea
-                    rows={4}
-                    placeholder="Describe layers, bleed margins, font instructions, print compatibility, and package contents..."
-                    value={description}
-                    onChange={(e) => setDescription(e.target.value)}
                     className="w-full px-3 py-2 rounded-lg border border-slate-200"
                   />
                 </div>
