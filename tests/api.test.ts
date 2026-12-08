@@ -188,6 +188,21 @@ async function main() {
     assert.equal((await call(env, 'DELETE', '/api/products')).status, 405);
   });
 
+  await test('site-wide daily metrics start at zero and use the Pakistan date', async () => {
+    const r = await call(env, 'GET', '/api/metrics/today');
+    assert.equal(r.status, 200);
+    assert.equal(r.body.visits, 0);
+    assert.equal(r.body.downloads, 0);
+    assert.match(r.body.day, /^\\d{4}-\\d{2}-\\d{2}$/);
+  });
+  await test('public page visits increment the daily site counter', async () => {
+    const first = await call(env, 'POST', '/api/metrics/visit');
+    assert.equal(first.status, 200);
+    assert.equal(first.body.visits, 1);
+    const second = await call(env, 'POST', '/api/metrics/visit');
+    assert.equal(second.body.visits, 2);
+  });
+
   console.log('\nAdmin authorization (no token)');
   for (const [method, path] of [
     ['GET', '/api/admin/products'],
@@ -301,6 +316,8 @@ async function main() {
     const bytes = new Uint8Array(await r.res.arrayBuffer());
     assert.deepEqual([...bytes], [...CDR_BYTES]);
     assert.match(r.res.headers.get('Content-Disposition') || '', /attachment/);
+    const stats = await call(env, 'GET', '/api/metrics/today');
+    assert.equal(stats.body.downloads, 1, 'successful public downloads should increment the site-wide daily total');
   });
   await test('paid design is listed but the download is blocked (no fake payments)', async () => {
     const form = designForm(

@@ -1,13 +1,61 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { AppLink } from './AppLink';
-import { ShieldCheck, Mail } from 'lucide-react';
+import { Download, Eye, ShieldCheck, Mail } from 'lucide-react';
 
 const linkClass = 'hover:text-white transition-colors';
 
+interface DailySiteMetrics {
+  day: string;
+  visits: number;
+  downloads: number;
+}
+
 export const Footer: React.FC = () => {
-  const { categories } = useApp();
+  const { categories, currentView, selectedProductId, selectedCategoryId } = useApp();
   const topCategories = categories.slice(0, 4);
+  const [metrics, setMetrics] = useState<DailySiteMetrics | null>(null);
+
+  useEffect(() => {
+    let active = true;
+
+    const refreshMetrics = async () => {
+      try {
+        const response = await fetch('/api/metrics/today', { cache: 'no-store' });
+        if (!response.ok) return;
+        const data = (await response.json()) as DailySiteMetrics;
+        if (active) setMetrics(data);
+      } catch {
+        // Keep the counters at their last successful values if the network is unavailable.
+      }
+    };
+
+    const trackVisit = async () => {
+      if (currentView === 'admin-dashboard') {
+        await refreshMetrics();
+        return;
+      }
+      try {
+        const response = await fetch('/api/metrics/visit', { method: 'POST' });
+        if (!response.ok) {
+          await refreshMetrics();
+          return;
+        }
+        const data = (await response.json()) as DailySiteMetrics;
+        if (active) setMetrics(data);
+      } catch {
+        await refreshMetrics();
+      }
+    };
+
+    void trackVisit();
+    const poll = window.setInterval(() => void refreshMetrics(), 30000);
+
+    return () => {
+      active = false;
+      window.clearInterval(poll);
+    };
+  }, [currentView, selectedProductId, selectedCategoryId]);
 
   return (
     <footer className="bg-[#0B1F3A] text-slate-300 text-sm border-t border-[#17365D]">
@@ -55,6 +103,31 @@ export const Footer: React.FC = () => {
               <li><AppLink view="licenses" className={linkClass}>Licenses</AppLink></li>
               <li><AppLink view="contact" className={linkClass}>Contact</AppLink></li>
             </ul>
+          </div>
+        </div>
+
+        <div className="mb-4 grid grid-cols-2 gap-3 max-w-xl mx-auto" aria-label="Today's website statistics">
+          <div className="flex items-center gap-3 rounded-xl border border-[#24466D] bg-[#102A4A] px-4 py-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1B416B] text-sky-200">
+              <Download className="h-5 w-5" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Today's Downloads</p>
+              <p className="text-xl font-bold tabular-nums text-white" aria-live="polite">
+                {metrics ? metrics.downloads.toLocaleString() : '—'}
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3 rounded-xl border border-[#24466D] bg-[#102A4A] px-4 py-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1B416B] text-sky-200">
+              <Eye className="h-5 w-5" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Today's Visits</p>
+              <p className="text-xl font-bold tabular-nums text-white" aria-live="polite">
+                {metrics ? metrics.visits.toLocaleString() : '—'}
+              </p>
+            </div>
           </div>
         </div>
 

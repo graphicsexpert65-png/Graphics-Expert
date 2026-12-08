@@ -132,6 +132,62 @@ function maxUploadBytes(env: Env): number {
   return Math.min(mb, 95) * 1024 * 1024;
 }
 
+function siteDateKey(date = new Date()): string {
+  const parts = new Intl.DateTimeFormat('en', {
+    timeZone: 'Asia/Karachi',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(date);
+  const value = (type: string) => parts.find((part) => part.type === type)?.value || '';
+  return `${value('year')}-${value('month')}-${value('day')}`;
+}
+
+async function ensureSiteMetricsTable(env: Env): Promise<void> {
+  await env.DB.prepare(
+    `CREATE TABLE IF NOT EXISTS site_daily_metrics (
+      metric_date TEXT PRIMARY KEY,
+      visits INTEGER NOT NULL DEFAULT 0,
+      downloads INTEGER NOT NULL DEFAULT 0,
+      updated_at TEXT NOT NULL
+    )`
+  ).run();
+}
+
+async function incrementDailySiteMetric(
+  env: Env,
+  metric: 'visits' | 'downloads',
+  day = siteDateKey()
+): Promise<void> {
+  await ensureSiteMetricsTable(env);
+  const visits = metric === 'visits' ? 1 : 0;
+  const downloads = metric === 'downloads' ? 1 : 0;
+  await env.DB.prepare(
+    `INSERT INTO site_daily_metrics (metric_date, visits, downloads, updated_at)
+     VALUES (?, ?, ?, ?)
+     ON CONFLICT(metric_date) DO UPDATE SET
+       visits = visits + excluded.visits,
+       downloads = downloads + excluded.downloads,
+       updated_at = excluded.updated_at`
+  )
+    .bind(day, visits, downloads, new Date().toISOString())
+    .run();
+}
+
+async function readDailySiteMetrics(env: Env, day = siteDateKey()) {
+  await ensureSiteMetricsTable(env);
+  const row = await env.DB.prepare(
+    'SELECT visits, downloads FROM site_daily_metrics WHERE metric_date = ?'
+  )
+    .bind(day)
+    .first<{ visits: number; downloads: number }>();
+  return {
+    visits: Number(row?.visits || 0),
+    downloads: Number(row?.downloads || 0),
+  };
+}
+
+
 function clientIp(request: Request): string {
   return request.headers.get('CF-Connecting-IP') || 'unknown';
 }
@@ -341,6 +397,20 @@ const health: Handler = async ({ env }) => {
   return json({ ok: healthy, checks }, healthy ? 200 : 503);
 };
 
+const todaySiteMetrics: Handler = async ({ env }) => {
+  const day = siteDateKey();
+  const metrics = await readDailySiteMetrics(env, day);
+  return json({ day, ...metrics });
+};
+
+const recordSiteVisit: Handler = async ({ env }) => {
+  const day = siteDateKey();
+  await incrementDailySiteMetric(env, 'visits', day);
+  const metrics = await readDailySiteMetrics(env, day);
+  return json({ day, ...metrics });
+};
+
+
 const listCategories: Handler = async ({ env }) => {
   const [cats, counts] = await Promise.all([
     env.DB.prepare('SELECT id, name, slug, description, icon_name, sort_order FROM categories ORDER BY sort_order, name').all<{
@@ -425,10 +495,14 @@ const downloadFreeFile: Handler = async ({ env, waitUntil }, [productId, fileId]
   if (!file) return errorResponse(404, 'File not found.');
   const obj = await env.BUCKET.get(file.storageKey);
   if (!obj) return errorResponse(404, 'The file is missing from storage. Please contact Graphics Expert.');
+  const downloadDay = siteDateKey();
   waitUntil(
     (async () => {
       product.downloadsCount = (product.downloadsCount || 0) + 1;
-      await env.DB.prepare('UPDATE products SET data = ? WHERE id = ?').bind(JSON.stringify(product), product.id).run();
+      await Promise.all([
+        env.DB.prepare('UPDATE products SET data = ? WHERE id = ?').bind(JSON.stringify(product), product.id).run(),
+        incrementDailySiteMetric(env, 'downloads', downloadDay),
+      ]);
     })()
   );
   return fileResponse(obj, file);
@@ -1112,6 +1186,8 @@ interface Route {
 
 const routes: Route[] = [
   { method: 'GET', pattern: 'health', handler: health },
+  { method: 'GET', pattern: 'metrics/today', handler: todaySiteMetrics },
+  { method: 'POST', pattern: 'metrics/visit', handler: recordSiteVisit },
   { method: 'GET', pattern: 'categories', handler: listCategories },
   { method: 'GET', pattern: 'products', handler: listPublishedProducts },
   { method: 'GET', pattern: 'products/:id', handler: getPublishedProduct },
