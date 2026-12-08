@@ -7,18 +7,18 @@ const linkClass = 'hover:text-white transition-colors';
 
 export const Footer: React.FC = () => {
   const { categories } = useApp();
-  const topCategories = categories.slice(0, 6);
+  const topCategories = categories.slice(0, 4);
 
   return (
     <footer className="bg-[#0B1F3A] text-slate-300 text-sm border-t border-[#17365D]">
-      <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12 pt-8 pb-5">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8 mb-7">
+      <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12 pt-6 pb-3">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-5 lg:gap-8 mb-4">
           <div className="col-span-2">
             <AppLink view="home" className="flex items-center gap-2.5 mb-3 w-fit" aria-label="Graphics Expert home">
               <span className="font-display font-extrabold text-lg text-white tracking-tight">GRAPHICS EXPERT</span>
             </AppLink>
-            <p className="text-slate-300 text-sm leading-relaxed max-w-sm mb-3">
-              Original CorelDRAW, Adobe Illustrator and Photoshop design files, and custom graphic design for logos, banners, cards and print.
+            <p className="text-slate-300 text-sm leading-relaxed max-w-sm mb-2">
+              Original CorelDRAW, Illustrator and Photoshop files and custom graphic design.
             </p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-300">
               <span className="flex items-center gap-1.5">
@@ -33,8 +33,8 @@ export const Footer: React.FC = () => {
           </div>
 
           <div>
-            <h2 className="text-white text-xs font-semibold uppercase tracking-wider mb-3">Design Categories</h2>
-            <ul className="space-y-2">
+            <h2 className="text-white text-xs font-semibold uppercase tracking-wider mb-2">Design Categories</h2>
+            <ul className="space-y-1.5">
               <li>
                 <AppLink view="marketplace" className={linkClass}>All Designs</AppLink>
               </li>
@@ -47,8 +47,8 @@ export const Footer: React.FC = () => {
           </div>
 
           <div>
-            <h2 className="text-white text-xs font-semibold uppercase tracking-wider mb-3">Company</h2>
-            <ul className="space-y-2">
+            <h2 className="text-white text-xs font-semibold uppercase tracking-wider mb-2">Company</h2>
+            <ul className="space-y-1.5">
               <li><AppLink view="about" className={linkClass}>About</AppLink></li>
               <li><AppLink view="custom-design" className={linkClass}>Design Services</AppLink></li>
               <li><AppLink view="faq" className={linkClass}>FAQ</AppLink></li>
@@ -58,9 +58,8 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="pt-6 border-t border-[#17365D] flex flex-col md:flex-row items-center justify-between gap-3">
+        <div className="pt-3 border-t border-[#17365D] flex flex-col md:flex-row items-center justify-center gap-3">
           <p className="text-xs text-slate-400">© {new Date().getFullYear()} Graphics Expert. All rights reserved.</p>
-          <p className="text-xs text-slate-400">Original designs and professional graphic design services.</p>
         </div>
       </div>
     </footer>

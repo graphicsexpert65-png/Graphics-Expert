@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { ProductCard } from '../components/ProductCard';
 import { AppLink } from '../components/AppLink';
+import { HeroArt } from '../components/HeroArt';
 import {
   UtensilsCrossed,
   Briefcase,
@@ -119,12 +120,12 @@ export const HomeView: React.FC = () => {
     <div className="space-y-14 lg:space-y-20 pb-16">
       {/* 1. HERO + 2. INTRODUCTION + 3. SEARCH */}
       <section className="bg-[#0B1F3A] text-white">
-        <div className={`${wrap} py-14 sm:py-20`}>
+        <div className={`${wrap} py-12 sm:py-16 lg:grid lg:grid-cols-[1.4fr_1fr] lg:items-center lg:gap-10`}>
           <div className="max-w-[1400px] space-y-6">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-300">
               Graphics Expert · Graphic design resources &amp; services
             </p>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-display leading-[1.08] text-balance">
+            <h1 className="text-4xl sm:text-5xl font-bold font-display leading-[1.1] text-balance">
               Editable design files and custom graphic design
             </h1>
             <p className="text-base sm:text-lg text-slate-200 leading-8 max-w-2xl">
@@ -171,6 +172,7 @@ export const HomeView: React.FC = () => {
               </button>
             </div>
           </div>
+          <HeroArt className="hidden lg:block w-full max-w-md justify-self-end" />
         </div>
       </section>
 
