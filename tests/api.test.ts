@@ -193,7 +193,7 @@ async function main() {
     assert.equal(r.status, 200);
     assert.equal(r.body.visits, 0);
     assert.equal(r.body.downloads, 0);
-    assert.match(r.body.day, /^\\d{4}-\\d{2}-\\d{2}$/);
+    assert.match(r.body.day, /^\d{4}-\d{2}-\d{2}$/);
   });
   await test('public page visits increment the daily site counter', async () => {
     const first = await call(env, 'POST', '/api/metrics/visit');
