@@ -42,6 +42,8 @@ export interface Env {
   ADMIN_EMAIL?: string;
   /** One-time bootstrap password. Hashed into D1 on first successful sign-in. */
   ADMIN_PASSWORD?: string;
+  /** Temporary one-time owner recovery token. Remove after password recovery. */
+  ADMIN_RECOVERY_TOKEN?: string;
   /** Random string (32+ chars) used to sign admin session tokens. */
   SESSION_SECRET?: string;
   /** Public site origin, e.g. https://graphics-expert.pages.dev */
