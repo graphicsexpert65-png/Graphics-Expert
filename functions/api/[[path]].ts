@@ -181,9 +181,13 @@ async function readDailySiteMetrics(env: Env, day = siteDateKey()) {
   )
     .bind(day)
     .first<{ visits: number; downloads: number }>();
+  const total = await env.DB.prepare(
+    'SELECT COALESCE(SUM(visits), 0) AS visits FROM site_daily_metrics'
+  ).first<{ visits: number }>();
   return {
     visits: Number(row?.visits || 0),
     downloads: Number(row?.downloads || 0),
+    totalVisits: Number(total?.visits || 0),
   };
 }
 
@@ -403,9 +407,31 @@ const todaySiteMetrics: Handler = async ({ env }) => {
   return json({ day, ...metrics });
 };
 
-const recordSiteVisit: Handler = async ({ env }) => {
+const recordSiteVisit: Handler = async ({ env, request }) => {
   const day = siteDateKey();
-  await incrementDailySiteMetric(env, 'visits', day);
+  let body: { visitorId?: unknown } = {};
+  try {
+    body = await request.json() as { visitorId?: unknown };
+  } catch {
+    return errorResponse(400, 'A visitor ID is required.');
+  }
+  const visitorId = typeof body.visitorId === 'string' ? body.visitorId : '';
+  if (!/^[a-f0-9-]{36}$/i.test(visitorId)) {
+    return errorResponse(400, 'A valid visitor ID is required.');
+  }
+  await env.DB.prepare(
+    `CREATE TABLE IF NOT EXISTS site_daily_visitors (
+      metric_date TEXT NOT NULL,
+      visitor_id TEXT NOT NULL,
+      PRIMARY KEY (metric_date, visitor_id)
+    )`
+  ).run();
+  const inserted = await env.DB.prepare(
+    'INSERT OR IGNORE INTO site_daily_visitors (metric_date, visitor_id) VALUES (?, ?)'
+  ).bind(day, visitorId).run();
+  if (Number(inserted.meta?.changes || 0) > 0) {
+    await incrementDailySiteMetric(env, 'visits', day);
+  }
   const metrics = await readDailySiteMetrics(env, day);
   return json({ day, ...metrics });
 };
