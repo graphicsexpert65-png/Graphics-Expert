@@ -209,6 +209,28 @@ export const HomeView: React.FC = () => {
         </div>
       </section>
 
+      {/* PNG IMAGES LIBRARY */}
+      <section className={wrap}>
+        <AppLink
+          view="marketplace"
+          categoryId="png-images"
+          className="group flex flex-col sm:flex-row sm:items-center justify-between gap-5 rounded-2xl border border-[#C7D4E5] bg-white p-6 sm:p-8 hover:border-[#17365D] hover:shadow-md transition-all"
+        >
+          <div className="flex items-center gap-4">
+            <span className="w-14 h-14 shrink-0 rounded-2xl bg-[#EAF0F8] text-[#17365D] flex items-center justify-center">
+              <ImageIcon className="w-7 h-7" />
+            </span>
+            <span>
+              <span className="block text-xl font-bold text-[#0B1F3A] font-display">PNG Images</span>
+              <span className="block text-sm text-slate-600 mt-1">Browse transparent PNG graphics, floral elements, Islamic ornaments, icons and decorative assets.</span>
+            </span>
+          </div>
+          <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#17365D] group-hover:underline">
+            Explore PNGs <ArrowRight className="w-4 h-4" />
+          </span>
+        </AppLink>
+      </section>
+
       {/* 5. FEATURED DESIGNS */}
       {featuredProducts.length > 0 && (
         <section className={wrap}>
