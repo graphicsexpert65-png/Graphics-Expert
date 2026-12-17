@@ -19,4 +19,5 @@ export const FALLBACK_CATEGORIES: Category[] = [
   { id: 'brochures', name: 'Brochures', slug: 'brochures', description: 'Company profiles, bi-fold, tri-fold, and multi-page corporate catalogs.', iconName: 'BookOpen', templateCount: 0 },
   { id: 'islamic-designs', name: 'Islamic Designs', slug: 'islamic-designs', description: 'Ramadan calendars, Eid Mubarak cards, Jalsa banners, and Arabic calligraphy.', iconName: 'Moon', templateCount: 0 },
   { id: 'social-media-designs', name: 'Social Media Designs', slug: 'social-media-designs', description: 'Instagram posts, Facebook ads, YouTube thumbnails, and WhatsApp promos.', iconName: 'Share2', templateCount: 0 },
+  { id: 'png-images', name: 'PNG Images', slug: 'png-images', description: 'Transparent PNG graphics, floral elements, Islamic ornaments, icons, and decorative assets.', iconName: 'Image', templateCount: 0 },
 ];
