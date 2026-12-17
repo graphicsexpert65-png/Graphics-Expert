@@ -9,6 +9,7 @@ interface DailySiteMetrics {
   day: string;
   visits: number;
   downloads: number;
+  totalVisits: number;
 }
 
 export const Footer: React.FC = () => {
@@ -36,7 +37,23 @@ export const Footer: React.FC = () => {
         return;
       }
       try {
-        const response = await fetch('/api/metrics/visit', { method: 'POST' });
+        let visitorId = '';
+        try {
+          visitorId = localStorage.getItem('ge_site_visitor_id') || '';
+          if (!/^[a-f0-9-]{36}$/i.test(visitorId)) {
+            visitorId = crypto.randomUUID();
+            localStorage.setItem('ge_site_visitor_id', visitorId);
+          }
+        } catch {
+          // If browser storage is unavailable, do not inflate the public counter.
+          await refreshMetrics();
+          return;
+        }
+        const response = await fetch('/api/metrics/visit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ visitorId }),
+        });
         if (!response.ok) {
           await refreshMetrics();
           return;
@@ -106,7 +123,7 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="mb-4 grid grid-cols-2 gap-3 max-w-xl mx-auto" aria-label="Today's website statistics">
+        <div className="mb-4 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto" aria-label="Today's website statistics">
           <div className="flex items-center gap-3 rounded-xl border border-[#24466D] bg-[#102A4A] px-4 py-3">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1B416B] text-sky-200">
               <Download className="h-5 w-5" />
@@ -126,6 +143,17 @@ export const Footer: React.FC = () => {
               <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Today's Visits</p>
               <p className="text-xl font-bold tabular-nums text-white" aria-live="polite">
                 {metrics ? metrics.visits.toLocaleString() : '—'}
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3 rounded-xl border border-[#24466D] bg-[#102A4A] px-4 py-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1B416B] text-sky-200">
+              <Eye className="h-5 w-5" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Total Visits</p>
+              <p className="text-xl font-bold tabular-nums text-white" aria-live="polite">
+                {metrics ? metrics.totalVisits.toLocaleString() : '—'}
               </p>
             </div>
           </div>
