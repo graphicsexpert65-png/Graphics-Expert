@@ -115,6 +115,9 @@ function defaultSoftwareForFormat(fmt: string): { software: string; version: str
 }
 
 function categorySlugForFile(fmt: string, filename: string): string | null {
+  // PNG assets are grouped in their own library section.
+  if (fmt === 'PNG') return 'png-images';
+
   // Native editable formats have a reliable home category.
   switch (fmt) {
     case 'CDR':
@@ -128,7 +131,7 @@ function categorySlugForFile(fmt: string, filename: string): string | null {
       return 'eps-vector-designs';
   }
 
-  // PDF / PNG / JPG are content formats, not design categories.
+  // PDF / JPG are content formats; use clear filename keywords when available.
   // Use clear filename keywords when available; otherwise let the owner choose.
   const name = filename.toLowerCase().replace(/[_-]+/g, ' ');
   const rules: Array<[RegExp, string]> = [
