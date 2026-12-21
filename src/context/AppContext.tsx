@@ -97,6 +97,8 @@ const VIEW_PATHS: Record<Exclude<ViewState, 'product-detail'>, string> = {
   contact: '/contact',
   faq: '/faq',
   licenses: '/licenses',
+  privacy: '/privacy',
+  terms: '/terms',
 };
 
 interface RouteState {
