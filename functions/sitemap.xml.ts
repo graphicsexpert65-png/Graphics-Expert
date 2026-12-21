@@ -23,7 +23,7 @@ export const onRequestGet = async (ctx: PagesContext): Promise<Response> => {
   if (env.DB) {
     try {
       const [cats, prods] = await Promise.all([
-        env.DB.prepare('SELECT id FROM categories ORDER BY sort_order, name').all<{ id: string }>(),
+        env.DB.prepare("SELECT c.id FROM categories c WHERE EXISTS (SELECT 1 FROM products p WHERE p.category_id = c.id AND p.status = 'published') ORDER BY c.sort_order, c.name").all<{ id: string }>(),
         env.DB.prepare("SELECT slug, updated_at FROM products WHERE status = 'published' ORDER BY created_at DESC").all<{
           slug: string;
           updated_at: string;
