@@ -9,6 +9,8 @@ const STATIC_PAGES: Array<{ path: string; priority: string }> = [
   { path: '/contact', priority: '0.5' },
   { path: '/faq', priority: '0.4' },
   { path: '/licenses', priority: '0.4' },
+  { path: '/privacy', priority: '0.3' },
+  { path: '/terms', priority: '0.3' },
 ];
 
 /** XML sitemap: index public pages, real categories, and published designs only. Unfinished tools are intentionally excluded. */
