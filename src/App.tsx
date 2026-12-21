@@ -19,6 +19,8 @@ import { AboutView } from './views/AboutView';
 import { ContactView } from './views/ContactView';
 import { FaqView } from './views/FaqView';
 import { LicenseView } from './views/LicenseView';
+import { PrivacyView } from './views/PrivacyView';
+import { TermsView } from './views/TermsView';
 
 const MainContent: React.FC = () => {
   const { currentView, setCurrentView } = useApp();
@@ -40,6 +42,8 @@ const MainContent: React.FC = () => {
       {currentView === 'contact' && <ContactView />}
       {currentView === 'faq' && <FaqView />}
       {currentView === 'licenses' && <LicenseView />}
+      {currentView === 'privacy' && <PrivacyView />}
+      {currentView === 'terms' && <TermsView />}
     </main>
   );
 };
