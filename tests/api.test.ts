@@ -173,10 +173,10 @@ async function main() {
     const r = await call(env, 'GET', '/api/health');
     assert.equal(r.status, 200);
   });
-  await test('categories are seeded (14 real categories)', async () => {
+  await test('categories are seeded (15 real categories)', async () => {
     const r = await call(env, 'GET', '/api/categories');
     assert.equal(r.status, 200);
-    assert.equal(r.body.categories.length, 14);
+    assert.equal(r.body.categories.length, 15);
   });
   await test('marketplace starts empty: no fake demo products', async () => {
     const r = await call(env, 'GET', '/api/products');
@@ -195,11 +195,15 @@ async function main() {
     assert.equal(r.body.downloads, 0);
     assert.match(r.body.day, /^\d{4}-\d{2}-\d{2}$/);
   });
-  await test('public page visits increment the daily site counter', async () => {
-    const first = await call(env, 'POST', '/api/metrics/visit');
+  await test('public page visits increment once per unique visitor per day', async () => {
+    const first = await call(env, 'POST', '/api/metrics/visit', { json: { visitorId: '11111111-1111-4111-8111-111111111111' } });
     assert.equal(first.status, 200);
     assert.equal(first.body.visits, 1);
-    const second = await call(env, 'POST', '/api/metrics/visit');
+    const repeat = await call(env, 'POST', '/api/metrics/visit', { json: { visitorId: '11111111-1111-4111-8111-111111111111' } });
+    assert.equal(repeat.status, 200);
+    assert.equal(repeat.body.visits, 1);
+    const second = await call(env, 'POST', '/api/metrics/visit', { json: { visitorId: '22222222-2222-4222-8222-222222222222' } });
+    assert.equal(second.status, 200);
     assert.equal(second.body.visits, 2);
   });
 
