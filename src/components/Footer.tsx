@@ -118,6 +118,8 @@ export const Footer: React.FC = () => {
               <li><AppLink view="custom-design" className={linkClass}>Design Services</AppLink></li>
               <li><AppLink view="faq" className={linkClass}>FAQ</AppLink></li>
               <li><AppLink view="licenses" className={linkClass}>Licenses</AppLink></li>
+              <li><AppLink view="privacy" className={linkClass}>Privacy Policy</AppLink></li>
+              <li><AppLink view="terms" className={linkClass}>Terms of Use</AppLink></li>
               <li><AppLink view="contact" className={linkClass}>Contact</AppLink></li>
             </ul>
           </div>
