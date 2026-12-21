@@ -438,6 +438,10 @@ const recordSiteVisit: Handler = async ({ env, request }) => {
 
 
 const listCategories: Handler = async ({ env }) => {
+  // Keep the built-in PNG library category available on existing databases created before it was added.
+  await env.DB.prepare(
+    "INSERT OR IGNORE INTO categories (id, name, slug, description, icon_name, sort_order) VALUES ('png-images', 'PNG Images', 'png-images', 'Transparent PNG graphics, decorative elements and image assets for design projects.', 'Image', 15)"
+  ).run();
   const [cats, counts] = await Promise.all([
     env.DB.prepare('SELECT id, name, slug, description, icon_name, sort_order FROM categories ORDER BY sort_order, name').all<{
       id: string; name: string; slug: string; description: string; icon_name: string;
