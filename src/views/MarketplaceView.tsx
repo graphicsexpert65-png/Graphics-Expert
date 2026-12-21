@@ -156,7 +156,7 @@ export const MarketplaceView: React.FC = () => {
                 <span>All Categories</span>
                 <span className="tabular-nums opacity-75">{products.length}</span>
               </button>
-              {categories.map((c) => (
+              {categories.filter((category) => category.templateCount > 0).map((c) => (
                 <button
                   key={c.id}
                   onClick={() => setSelectedCategoryId(c.id)}
