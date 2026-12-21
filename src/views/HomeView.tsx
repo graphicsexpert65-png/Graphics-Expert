@@ -67,7 +67,7 @@ export const HomeView: React.FC = () => {
     [products]
   );
   const popularCategories = useMemo(
-    () => [...categories].sort((a, b) => b.templateCount - a.templateCount).slice(0, 8),
+    () => categories.filter((category) => category.templateCount > 0).sort((a, b) => b.templateCount - a.templateCount).slice(0, 8),
     [categories]
   );
 
