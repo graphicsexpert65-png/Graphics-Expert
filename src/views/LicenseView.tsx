@@ -99,6 +99,48 @@ export const LicenseView: React.FC = () => {
           </div>
         </div>
       </div>
+
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 space-y-5 text-sm">
+        <div>
+          <h2 className="text-lg font-bold text-slate-900 font-display">Rules that apply to every license</h2>
+          <p className="text-slate-600 mt-2 leading-relaxed">
+            A license gives permission to use a design; it does not transfer ownership of the original artwork or source files.
+            The license is non-exclusive and applies to the specific design and license tier shown on its product page.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="rounded-xl bg-slate-50 p-4 space-y-2">
+            <h3 className="font-semibold text-slate-900">You may</h3>
+            <ul className="list-disc pl-5 text-slate-600 space-y-1">
+              <li>Edit the design and include it in a finished personal or commercial project allowed by your tier.</li>
+              <li>Provide the finished output to your client when that use is permitted by your tier.</li>
+              <li>Keep a working copy for your own permitted project.</li>
+            </ul>
+          </div>
+          <div className="rounded-xl bg-slate-50 p-4 space-y-2">
+            <h3 className="font-semibold text-slate-900">You may not</h3>
+            <ul className="list-disc pl-5 text-slate-600 space-y-1">
+              <li>Resell, share, gift, sublicense or redistribute the source files or templates as standalone files.</li>
+              <li>Upload the files to stock sites, template stores, file-sharing groups or public libraries.</li>
+              <li>Claim authorship of the original template or register the unmodified design as an exclusive trademark.</li>
+              <li>Use the files in a way that is unlawful or infringes another person's rights.</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <h3 className="font-semibold text-slate-900">Before using a design</h3>
+          <p className="text-slate-600 mt-1 leading-relaxed">
+            Check the product page for the exact license tier, included files and any design-specific restrictions.
+            Third-party fonts, logos, photographs or other separately licensed elements, if included, remain subject to their
+            own terms. A license for one design does not automatically cover another design.
+          </p>
+        </div>
+        <p className="text-xs text-slate-500 border-t border-slate-100 pt-4">
+          For permission beyond the listed terms or questions about a specific design, contact
+          {' '}<a className="font-semibold text-[#17365D] underline" href="mailto:graphicsexpert65@gmail.com">graphicsexpert65@gmail.com</a>.
+          These website terms are a general license summary; the product-specific terms shown at the time of purchase also apply.
+        </p>
+      </section>
     </div>
   );
 };
