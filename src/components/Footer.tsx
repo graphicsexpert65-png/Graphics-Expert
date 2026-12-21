@@ -14,7 +14,7 @@ interface DailySiteMetrics {
 
 export const Footer: React.FC = () => {
   const { categories, currentView, selectedProductId, selectedCategoryId } = useApp();
-  const topCategories = categories.slice(0, 4);
+  const topCategories = categories.filter((category) => category.templateCount > 0).slice(0, 4);
   const [metrics, setMetrics] = useState<DailySiteMetrics | null>(null);
 
   useEffect(() => {
