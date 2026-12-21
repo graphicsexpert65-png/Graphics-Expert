@@ -102,4 +102,12 @@ export const PAGE_SEO: Record<string, { title: string; description: string }> = 
     title: 'License Information | Graphics Expert',
     description: 'Understand the Personal, Commercial and Extended Commercial licenses for Graphics Expert design files.',
   },
+  privacy: {
+    title: 'Privacy Policy | Graphics Expert',
+    description: 'Learn how Graphics Expert handles contact details, project briefs, website visit counters and service-provider data.',
+  },
+  terms: {
+    title: 'Terms of Use | Graphics Expert',
+    description: 'Read the terms for using Graphics Expert, downloading design files, licenses and requesting custom design work.',
+  },
 };
