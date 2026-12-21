@@ -140,4 +140,6 @@ export type ViewState =
   | 'about'
   | 'contact'
   | 'faq'
-  | 'licenses';
+  | 'licenses'
+  | 'privacy'
+  | 'terms';
