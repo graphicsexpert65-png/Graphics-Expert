@@ -119,26 +119,26 @@ export const HomeView: React.FC = () => {
   return (
     <div className="space-y-14 lg:space-y-20 pb-16">
       {/* 1. HERO + 2. INTRODUCTION + 3. SEARCH */}
-      <section className="bg-[#0B1F3A] text-white">
-        <div className={`${wrap} py-12 sm:py-16 lg:grid lg:grid-cols-[1.4fr_1fr] lg:items-center lg:gap-10`}>
-          <div className="max-w-[1400px] space-y-6">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-300">
+      <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#081A31] via-[#102D50] to-[#173F68] text-white">
+        <div className={`${wrap} relative py-14 sm:py-20 lg:grid lg:grid-cols-[1.35fr_1fr] lg:items-center lg:gap-12`}>
+          <div className="max-w-3xl space-y-6">
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-sky-200 backdrop-blur">
               Graphics Expert · Graphic design resources &amp; services
             </p>
-            <h1 className="text-4xl sm:text-5xl font-bold font-display leading-[1.1] text-balance">
+            <h1 className="max-w-2xl text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold font-display leading-[1.08] tracking-tight text-balance">
               Editable design files and custom graphic design
             </h1>
-            <p className="text-base sm:text-lg text-slate-200 leading-8 max-w-2xl">
+            <p className="text-base sm:text-lg text-slate-200/95 leading-8 max-w-xl">
               Download original CorelDRAW, Illustrator and Photoshop designs for cards, banners, menus and flyers, or order a custom design made for your business.
             </p>
 
-            <form onSubmit={handleSearch} role="search" className="flex flex-col sm:flex-row gap-3 max-w-[1200px] pt-2">
+            <form onSubmit={handleSearch} role="search" className="flex flex-col sm:flex-row gap-3 max-w-2xl pt-2">
               <label htmlFor="home-search" className="sr-only">
                 Search designs
               </label>
                             <button
                 type="submit"
-                className="px-6 py-3.5 rounded-xl bg-white text-[#0B1F3A] font-bold hover:bg-slate-100 transition-colors"
+                className="px-6 py-3.5 rounded-xl bg-sky-300 text-[#081A31] font-extrabold shadow-lg shadow-black/10 hover:bg-sky-200 hover:-translate-y-0.5 transition-all"
               >
                 Search
               </button>
@@ -150,7 +150,7 @@ export const HomeView: React.FC = () => {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search designs, e.g. wedding card, menu, banner"
-                  className="w-full pl-12 pr-4 py-3.5 rounded-xl bg-white text-slate-900 placeholder:text-slate-500 text-base focus:outline-none focus:ring-4 focus:ring-sky-300/40"
+                  className="w-full pl-12 pr-4 py-3.5 rounded-xl bg-white text-slate-900 placeholder:text-slate-500 text-base shadow-lg shadow-black/10 focus:outline-none focus:ring-4 focus:ring-sky-300/40"
                 />
               </div>
 
@@ -159,14 +159,14 @@ export const HomeView: React.FC = () => {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
                 onClick={() => setCurrentView('marketplace')}
-                className="px-6 py-3 border border-white/40 hover:bg-white/10 text-white rounded-xl text-sm font-semibold transition-colors flex items-center gap-2"
+                className="px-6 py-3 border border-white/30 bg-white/5 hover:bg-white/12 text-white rounded-xl text-sm font-semibold transition-colors flex items-center gap-2"
               >
                 <span>Browse marketplace</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
               <button
                 onClick={() => setCurrentView('custom-design')}
-                className="px-6 py-3 border border-white/40 hover:bg-white/10 text-white rounded-xl text-sm font-semibold transition-colors"
+                className="px-6 py-3 border border-white/30 bg-white/5 hover:bg-white/12 text-white rounded-xl text-sm font-semibold transition-colors"
               >
                 Order a custom design
               </button>
