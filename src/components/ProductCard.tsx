@@ -12,11 +12,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const displayPrice = product.discountPrice ?? product.price;
 
   return (
-    <article className="group bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex flex-col overflow-hidden">
+    <article className="group bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-[#B7C9DE] transition-all duration-300 flex flex-col overflow-hidden">
       <AppLink
         view="product-detail"
         productId={product.id}
-        className="relative aspect-[4/3] bg-slate-100 overflow-hidden flex items-center justify-center"
+        className="relative aspect-[4/3] bg-gradient-to-br from-slate-50 to-[#EAF0F8] overflow-hidden flex items-center justify-center"
         aria-label={`View ${product.title}`}
       >
         {product.previewUrl ? (
@@ -46,7 +46,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         )}
       </AppLink>
 
-      <div className="p-4 flex flex-col flex-1">
+      <div className="p-5 flex flex-col flex-1">
         <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-1.5 truncate">
           <span className="font-medium text-slate-700 truncate">{product.categoryName}</span>
           <span aria-hidden="true">·</span>
