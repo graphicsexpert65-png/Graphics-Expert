@@ -172,7 +172,7 @@ export const HomeView: React.FC = () => {
               </button>
             </div>
           </div>
-          <HeroArt className="hidden lg:block w-full max-w-md justify-self-end" />
+          <HeroArt className="block w-full max-w-[280px] sm:max-w-sm lg:max-w-md mx-auto lg:mx-0 lg:justify-self-end mt-8 lg:mt-0" />
         </div>
       </section>
 
