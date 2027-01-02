@@ -33,3 +33,25 @@
 
 ::selection { background: #17365D; color: #fff; }
 a, button { -webkit-tap-highlight-color: transparent; }
+
+
+
+/* Subtle motion for the homepage artwork; respects reduced-motion preferences. */
+@keyframes hero-art-float-back {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-0.6deg); }
+  50% { transform: translate3d(0, -9px, 0) rotate(0.6deg); }
+}
+@keyframes hero-art-float-front {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0.5deg); }
+  50% { transform: translate3d(0, 8px, 0) rotate(-0.5deg); }
+}
+@keyframes hero-art-sheen {
+  0%, 100% { opacity: .82; }
+  50% { opacity: 1; }
+}
+.hero-art-back { animation: hero-art-float-back 7s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.hero-art-front { animation: hero-art-float-front 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.hero-art-swatches { animation: hero-art-sheen 4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-art-back, .hero-art-front, .hero-art-swatches { animation: none !important; }
+}
